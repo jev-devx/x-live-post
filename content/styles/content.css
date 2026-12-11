@@ -1,0 +1,351 @@
+/* ------------------------------
+ * Theme tokens (X-ish)
+ * ------------------------------ */
+:root {
+  --xlp-font:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --xlp-bg: #000;
+  --xlp-border: rgba(255, 255, 255, 0.14);
+  --xlp-text: rgba(255, 255, 255, 0.92);
+  --xlp-subtext: rgba(255, 255, 255, 0.64);
+  --xlp-accent: #1d9bf0;
+  --xlp-danger: #f4212e;
+}
+
+#xlp-main-dock-root {
+  font-family: var(--xlp-font);
+  color: var(--xlp-text);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --xlp-bg: #fff;
+    --xlp-border: rgba(0, 0, 0, 0.12);
+    --xlp-text: rgba(0, 0, 0, 0.88);
+    --xlp-subtext: rgba(0, 0, 0, 0.58);
+  }
+}
+
+#xlp-target-link {
+  text-decoration: none;
+}
+
+#xlp-count.is-over {
+  color: var(--xlp-danger);
+}
+
+/* Thread composer */
+#xlp-main-dock-root {
+  display: grid;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--xlp-border);
+  font-size: 14px;
+}
+
+.xlp-thread-toolbar, .xlp-thread-actions, .xlp-thread-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.xlp-thread-toolbar {
+  justify-content: space-between;
+}
+
+.xlp-thread-toolbar h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.xlp-thread-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--xlp-border);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.xlp-thread-button[hidden] {
+  display: none;
+}
+
+.xlp-thread-button:hover:not(:disabled) {
+  border-color: var(--xlp-accent);
+}
+
+.xlp-thread-button--primary {
+  background: var(--xlp-accent);
+  border-color: transparent;
+  color: #031b2e;
+  white-space: nowrap;
+}
+
+.xlp-thread-button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+#xlp-post, #xlp-tags {
+  box-sizing: border-box;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+
+#xlp-post {
+  display: block;
+  width: 100%;
+  height: clamp(8rem, 42dvh, 14rem);
+  min-height: 8rem;
+  line-height: 1.5;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  resize: vertical;
+  border: 1px solid var(--xlp-border);
+  border-radius: 10px;
+}
+
+.xlp-tag-field {
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 130px;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--xlp-border);
+  border-radius: 8px;
+  color: var(--xlp-subtext);
+  font-size: 12px;
+}
+
+.xlp-tag-field > span {
+  flex: none;
+  white-space: nowrap;
+}
+
+#xlp-tags {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+}
+
+#xlp-tags:focus {
+  outline: none;
+}
+
+#xlp-main-dock-root :focus-visible,
+.xlp-tag-field:focus-within {
+  outline: 2px solid var(--xlp-accent);
+  outline-offset: 1px;
+}
+
+#xlp-count, #xlp-thread-info, #xlp-status {
+  color: var(--xlp-subtext);
+  font-size: 12px;
+}
+
+#xlp-count {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#xlp-status[data-tone="error"] {
+  color: var(--xlp-danger);
+}
+
+#xlp-thread-info:empty, #xlp-status:empty {
+  display: none;
+}
+
+#xlp-main-dock-root[data-xlp-layout="inline"] {
+  padding: 8px 16px;
+  border-top: 1px solid var(--xlp-border);
+}
+
+/* The thread and composer share the viewport without X's side columns. */
+html:has(#xlp-main-dock-root:is([data-xlp-layout="split"], [data-xlp-layout="compact"])) :is(
+  header[role="banner"],
+  [data-testid="sidebarColumn"],
+  [data-testid="GrokDrawer"],
+  [data-testid="chat-drawer-root"],
+  [data-testid="BottomBar"]
+) {
+  display: none !important;
+}
+
+main:has(#xlp-main-dock-root:is([data-xlp-layout="split"], [data-xlp-layout="compact"])),
+main :has(> #xlp-main-dock-root[data-xlp-layout="split"]),
+main :has([data-testid="primaryColumn"][data-xlp-compact-column]),
+main :has(#xlp-main-dock-root[data-xlp-layout="split"]) {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+main :has(> #xlp-main-dock-root[data-xlp-layout="split"]) {
+  display: grid !important;
+  grid-template-columns: clamp(220px, 28vw, 300px) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: 1050px !important;
+  margin-inline: auto;
+  padding-inline: 12px;
+}
+
+#xlp-main-dock-root[data-xlp-layout="split"] + [data-testid="primaryColumn"],
+[data-testid="primaryColumn"][data-xlp-compact-column] {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+#xlp-main-dock-root[data-xlp-layout="split"] {
+  position: sticky;
+  top: 12px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  margin-block: 12px;
+  padding: 12px;
+  border: 1px solid var(--xlp-border);
+  border-radius: 14px;
+}
+
+#xlp-main-dock-root:is([data-xlp-layout="split"], [data-xlp-layout="compact"]) .xlp-tag-field {
+  flex-basis: 100%;
+}
+
+[data-testid="primaryColumn"][data-xlp-compact-column] {
+  padding-bottom: var(--xlp-composer-height, 12rem);
+}
+
+#xlp-main-dock-root[data-xlp-layout="compact"] {
+  position: fixed;
+  z-index: 2147483646;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  gap: 6px;
+  padding: 8px 10px max(8px, env(safe-area-inset-bottom));
+  max-height: 55dvh;
+  overflow-y: auto;
+  border-top: 1px solid var(--xlp-border);
+  border-bottom: 0;
+  background: var(--xlp-bg);
+}
+
+#xlp-main-dock-root[data-xlp-layout="compact"] .xlp-thread-toolbar {
+  font-size: 12px;
+}
+
+#xlp-main-dock-root[data-xlp-layout="compact"] #xlp-post {
+  height: clamp(3.5rem, 13dvh, 6.5rem);
+  min-height: 3.5rem;
+  margin-bottom: 6px;
+}
+
+html:is([data-xlp-composing], :has([role="dialog"])) #xlp-main-dock-root[data-xlp-layout="compact"] {
+  visibility: hidden;
+}
+
+#xlp-image-preview:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#xlp-image-trigger {
+  padding: 3px;
+  min-height: 0;
+  cursor: zoom-in;
+}
+
+#xlp-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 60px;
+  max-height: 48px;
+  border-radius: 4px;
+}
+
+#xlp-image-popover {
+  position: fixed;
+  inset: 0;
+  width: max-content;
+  height: max-content;
+  box-sizing: border-box;
+  max-width: calc(100% - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 5px;
+  border: 1px solid var(--xlp-border);
+  border-radius: 10px;
+  background: var(--xlp-bg);
+  pointer-events: none;
+}
+
+#xlp-image-full {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(calc(100vw - 36px), 760px);
+  max-height: min(calc(100dvh - 36px), 70dvh);
+  object-fit: contain;
+}
+
+#xlp-remove-image {
+  min-height: 28px;
+  font-size: 12px;
+}
+
+.xlp-thread-shortcut {
+  color: var(--xlp-subtext);
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  margin-inline-start: auto;
+}
+
+#xlp-compose-notice {
+  position: fixed;
+  z-index: 2147483647;
+  inset: auto 12px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 12px;
+  border: 1px solid var(--xlp-border);
+  border-radius: 12px;
+  background: var(--xlp-bg);
+  color: var(--xlp-text);
+  font: 14px var(--xlp-font);
+}
+
+.xlp-compose-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

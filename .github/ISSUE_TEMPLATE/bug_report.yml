@@ -1,0 +1,67 @@
+name: 不具合を報告する
+description: 期待どおりに動かない場合に、発生した状況と再現手順を報告します。
+title: "[不具合] "
+labels: ["bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issue は公開されます。ログイン情報、非公開ページの URL、個人情報が写った画像は貼らないでください。
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 起きたことと期待した動作
+      description: 実際の表示やエラーメッセージと、本来どう動いてほしかったかを書いてください。
+      placeholder: |
+        Xでは返信が表示されたが、XLPが次の返信先へ切り替わらず、実況の下書きが残った。
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: 問題が起きるまでの操作を書いてください。毎回起きるか、特定の設定で起きるかも分かると助かります。
+      placeholder: |
+        1. 自分の投稿の詳細を開き、実況を始める
+        2. 本文を入力して「スレッドに投稿」を押す
+        3. X側に返信が表示されたか確認する
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affected_area
+    attributes:
+      label: 関連する機能
+      description: 複数選べます。
+      multiple: true
+      options:
+        - 実況開始・返信先の指定
+        - 本文・ハッシュタグ・文字数
+        - 画像の貼り付け・プレビュー
+        - 返信の送信・次の返信先
+        - 入力パネル・画面幅
+        - ポップアップ・設定
+        - その他・不明
+
+  - type: input
+    id: page_url
+    attributes:
+      label: 再現できる公開 URL
+      description: 公開して差し支えないページがあれば記載してください。
+      placeholder: "https://x.com/username/status/..."
+
+  - type: input
+    id: environment
+    attributes:
+      label: 利用環境
+      description: 拡張機能とブラウザのバージョン、OS を分かる範囲で記載してください。
+      placeholder: "XLP のバージョン / Chrome のバージョン / Windows 11"
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: 添付・補足
+      description: スクリーンショット、短い録画、関連 Issue、回避策などがあれば追加してください。

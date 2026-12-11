@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- header -->
+      <header class="header">
+        <div class="title">XLP</div>
+        <div class="subtitle">X Live Post</div>
+      </header>
+
+      <!-- Main -->
+      <main class="main">
+        <section class="card">
+          <label class="row toggle-row">
+            <div class="row-text">
+              <div class="row-title">XLPを有効化する</div>
+              <div class="row-desc">有効にすると、Xのアカウント名・投稿・入力した本文と画像を実況の返信に使用します。下書きは拡張機能内に保持し、XLPで投稿を選ぶとXの返信欄から送信します。</div>
+            </div>
+
+            <span class="toggle">
+              <input id="enabled" type="checkbox" />
+              <span class="track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <a class="hint" href="https://github.com/jev-devx/x-live-post/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+        </section>
+
+        <section class="card">
+          <button id="openHome" class="btn btn--primary" type="button">
+            Xを開く（x.com）
+          </button>
+
+          <div class="hint">
+            Xを新しいタブで開きます。
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-card">
+          <div class="support">
+            <div class="support-head">
+              <div class="support-title">コーヒーをおごる</div>
+              <div class="support-desc">開発の励みになります</div>
+            </div>
+
+            <div class="support-actions">
+              <a
+                class="chip chip--accent"
+                href="https://buymeacoffee.com/jev.devx"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buy Me a Coffee
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./entry-popup.js"></script>
+  </body>
+</html>

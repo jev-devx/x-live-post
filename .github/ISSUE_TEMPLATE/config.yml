@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 既存の Issue を確認する
+    url: https://github.com/jev-devx/x-live-post/issues
+    about: 同じ不具合や提案がすでに報告されているか確認できます。

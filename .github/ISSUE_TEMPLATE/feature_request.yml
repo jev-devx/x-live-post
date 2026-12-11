@@ -1,0 +1,29 @@
+name: 改善を提案する
+description: 新機能や、既存の使い方を改善するアイデアを提案します。
+title: "[改善] "
+labels: ["enhancement"]
+
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 解決したいこと
+      description: どんな操作や利用場面で困っているかを書いてください。
+      placeholder: "狭いウィンドウで実況するとき、本文を長めに書くと投稿の流れが見づらい。"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: どうなると使いやすいか
+      description: 期待する動作や、減らしたい手間を書いてください。実装方法の指定は不要です。
+      placeholder: "スレッドを見ながら入力できるよう、パネルの高さを調整したい。"
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考・補足
+      description: 関連 Issue、公開ページ、図、スクリーンショットなどがあれば追加してください。非公開情報は伏せてください。

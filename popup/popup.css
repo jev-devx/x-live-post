@@ -1,0 +1,393 @@
+/* =========================================================
+  Root tokens (X-ish)
+========================================================= */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0f14;
+  --gray: #ffffff;
+
+  --card: color-mix(in srgb, var(--gray) 8%, transparent);
+  --card2: color-mix(in srgb, var(--gray) 6%, transparent);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.62);
+  --muted2: rgba(255, 255, 255, 0.45);
+  --border: color-mix(in srgb, var(--gray) 12%, transparent);
+
+  /* X blue */
+  --accent: #1d9bf0;
+
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-soft2: color-mix(in srgb, var(--accent) 26%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 48%, transparent);
+  --accent-ring: color-mix(in srgb, var(--accent) 72%, transparent);
+
+  --toggle-track-off: color-mix(in srgb, var(--gray) 16%, transparent);
+  --toggle-track-off-border: color-mix(in srgb, var(--gray) 14%, transparent);
+  --toggle-track-on: var(--accent);
+  --toggle-track-on-2: color-mix(in srgb, var(--accent) 82%, #8ad0ff);
+  --toggle-knob: rgba(255, 255, 255, 0.92);
+
+  --btn-ghost-bg: color-mix(in srgb, var(--gray) 8%, transparent);
+  --btn-ghost-bg-hover: color-mix(in srgb, var(--gray) 11%, transparent);
+  --btn-ghost-border: color-mix(in srgb, var(--gray) 12%, transparent);
+  --btn-ghost-border-hover: color-mix(in srgb, var(--gray) 18%, transparent);
+
+  --radius: 16px;
+  --radius2: 12px;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* =========================================================
+  Base / Reset
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+body {
+  font:
+    13px/1.5 ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Noto Sans JP",
+    "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN",
+    Meiryo,
+    sans-serif;
+
+  min-width: 320px;
+  color: var(--text);
+
+  background: linear-gradient(
+    to bottom left,
+    color-mix(in srgb, var(--accent) 22%, var(--bg)),
+    var(--bg) 70%,
+    #000
+  );
+}
+
+a,
+a:active {
+  color: var(--text);
+}
+a {
+  text-decoration: none;
+}
+a:focus {
+  outline: none;
+}
+
+/* =========================================================
+  Layout
+========================================================= */
+
+.app {
+  padding: 16px;
+}
+
+.main {
+  display: grid;
+  gap: 8px;
+}
+
+/* =========================================================
+  Header
+========================================================= */
+
+.header {
+  margin-bottom: 8px;
+  padding: 16px 8px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gray) 10%, transparent),
+    color-mix(in srgb, var(--gray) 6%, transparent)
+  );
+
+  text-align: center;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+}
+
+/* =========================================================
+  Cards / Rows
+========================================================= */
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+
+  background: linear-gradient(180deg, var(--card), var(--card2));
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px;
+}
+
+.row-text {
+  min-width: 0;
+}
+
+.row-title {
+  font-weight: 650;
+  font-size: 13px;
+}
+
+.row-desc {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* =========================================================
+  Hint
+========================================================= */
+
+.hint {
+  padding: 0 16px 14px;
+  font-size: 11px;
+  color: var(--muted2);
+}
+
+/* =========================================================
+  Toggle (YCLH style)
+========================================================= */
+
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.toggle input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.toggle .track {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+
+  background: var(--toggle-track-off);
+  border: 1px solid var(--toggle-track-off-border);
+
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #000 12%, transparent);
+  position: relative;
+  transition: 140ms ease;
+}
+
+.toggle .track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: var(--toggle-knob);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: 140ms ease;
+}
+
+.toggle input:focus-visible + .track {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+.toggle input:checked + .track {
+  background: linear-gradient(
+    90deg,
+    var(--toggle-track-on),
+    var(--toggle-track-on-2)
+  );
+  border-color: var(--accent-border);
+}
+
+.toggle input:checked + .track::after {
+  transform: translateY(-50%) translateX(18px);
+}
+
+.toggle input:disabled + .track {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+  Buttons
+========================================================= */
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: 140ms ease;
+
+  width: calc(100% - 32px);
+  margin: 16px 16px 8px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: var(--accent-border);
+}
+
+.btn--primary:hover {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 62%, transparent);
+  transform: translateY(-1px);
+}
+
+.btn--primary:active {
+  transform: translateY(0px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+  Footer / Support
+========================================================= */
+
+.footer {
+  margin-top: 8px;
+}
+
+.footer-card {
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--card), var(--card2));
+  box-shadow: var(--shadow);
+}
+
+.support {
+  display: grid;
+  gap: 8px;
+}
+
+.support-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.support-title {
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.support-desc {
+  font-size: 10.5px;
+  color: var(--muted2);
+  white-space: nowrap;
+}
+
+.support-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+
+  color: var(--text);
+  background: color-mix(in srgb, var(--gray) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gray) 14%, transparent);
+
+  text-decoration: none;
+  user-select: none;
+
+  transition: 140ms ease;
+}
+
+.chip:hover {
+  background: color-mix(in srgb, var(--gray) 12%, transparent);
+  border-color: color-mix(in srgb, var(--gray) 18%, transparent);
+  transform: translateY(-1px);
+}
+
+.chip:active {
+  transform: translateY(0px);
+}
+
+.chip--accent {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: var(--accent-border);
+}
+
+.chip--accent:hover {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 62%, transparent);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
